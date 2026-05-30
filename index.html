@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Kineto Studio — Hiring OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0A0C10;
+    --s1: #0E1117;
+    --s2: #13161E;
+    --s3: #181C26;
+    --s4: #1E222E;
+    --b1: #1C2030;
+    --b2: #242838;
+    --ba: rgba(201,168,76,0.25);
+    --gold: #C9A84C;
+    --gold-dim: rgba(201,168,76,0.08);
+    --gold-glow: rgba(201,168,76,0.15);
+    --gold-text: #E8C96A;
+    --tp: #F0E6D3;
+    --ts: #8A8FA8;
+    --tm: #3D4259;
+    --green: #2ECC8A;
+    --green-dim: rgba(46,204,138,0.08);
+    --red: #E05252;
+    --red-dim: rgba(224,82,82,0.08);
+    --amber: #D4843A;
+    --amber-dim: rgba(212,132,58,0.08);
+    --blue: #4A7FA5;
+    --blue-dim: rgba(74,127,165,0.08);
+    --violet: #7C5CBF;
+    --violet-dim: rgba(124,92,191,0.08);
+    --ease: cubic-bezier(0.16,1,0.3,1);
+    --r-sm: 6px;
+    --r: 10px;
+    --r-lg: 14px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--tp);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  /* ───────── SHARED ───────── */
+  .serif { font-family: 'Cormorant Garamond', serif; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 10px 18px; border-radius: var(--r); font-size: 13px; font-weight: 600;
+    cursor: pointer; border: none; transition: all 200ms var(--ease);
+    font-family: 'Inter', sans-serif; text-decoration: none; white-space: nowrap;
+  }
+  .btn-primary { background: var(--gold); color: #0A0C10; box-shadow: 0 2px 8px rgba(201,168,76,0.15); }
+  .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(201,168,76,0.28); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-ghost { background: transparent; color: var(--ts); border: 1px solid var(--b2); }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold-text); }
+  .btn-danger { background: var(--red-dim); color: var(--red); border: 1px solid rgba(224,82,82,0.3); }
+  .btn-danger:hover { background: rgba(224,82,82,0.16); }
+  .btn-sm { padding: 7px 12px; font-size: 12px; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
+
+  input, textarea, select {
+    width: 100%; background: var(--s3); border: 1px solid var(--b2); border-radius: var(--r);
+    color: var(--tp); font-family: 'Inter', sans-serif; font-size: 14px; padding: 11px 14px;
+    outline: none; transition: border-color 180ms, box-shadow 180ms, background 180ms;
+    -webkit-appearance: none;
+  }
+  input::placeholder, textarea::placeholder { color: var(--tm); }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.1); background: var(--s4);
+  }
+  textarea { resize: vertical; min-height: 84px; }
+  select { cursor: pointer; }
+  label.lbl {
+    display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.07em;
+    text-transform: uppercase; color: var(--ts); margin-bottom: 7px;
+  }
+  .field { margin-bottom: 16px; }
+  .field-err input, .field-err textarea, .field-err select { border-color: var(--red); }
+  .err-msg { color: var(--red); font-size: 11px; margin-top: 5px; display: none; }
+  .field-err .err-msg { display: block; }
+
+  .card {
+    background: var(--s2); border-radius: var(--r-lg); border: 1px solid var(--b1);
+    border-top: 1px solid rgba(201,168,76,0.3); padding: 22px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 4px 6px rgba(0,0,0,0.4), 0 12px 24px rgba(0,0,0,0.3);
+  }
+
+  /* ───────── TOAST ───────── */
+  .toast-container {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    z-index: 99999; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none;
+  }
+  .toast {
+    background: var(--s3); border: 1px solid var(--b2); border-left: 4px solid var(--gold);
+    border-radius: var(--r); padding: 12px 18px; font-size: 13px; color: var(--tp);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5); animation: toastIn 220ms var(--ease) forwards; max-width: 90vw;
+  }
+  .toast.err { border-left-color: var(--red); }
+  .toast.out { animation: toastOut 200ms ease-in forwards; }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes toastOut { from { opacity: 1; } to { opacity: 0; transform: translateY(12px); } }
+
+  /* ───────── LOGIN ───────── */
+  #loginScreen {
+    display: none; position: fixed; inset: 0; background: var(--bg); z-index: 9999;
+    align-items: center; justify-content: center; padding: 20px; overflow-y: auto;
+  }
+  #loginScreen.show { display: flex; }
+  .login-card { width: 100%; max-width: 380px; }
+  .login-logo {
+    font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; color: var(--tp);
+    letter-spacing: 0.08em; display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
+  }
+  .gold-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; box-shadow: 0 0 8px var(--gold-glow); display: inline-block; }
+  .login-sub { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tm); margin-bottom: 26px; }
+
+  /* ───────── ADMIN SHELL ───────── */
+  #adminApp { display: none; }
+  #adminApp.show { display: block; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 50; background: var(--s1); border-bottom: 1px solid var(--b1);
+    padding: 14px 20px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .topbar-logo { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; color: var(--tp); letter-spacing: 0.06em; display: flex; align-items: center; gap: 7px; }
+  .topbar-logo .sub { font-family: 'Inter'; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tm); margin-left: 4px; }
+
+  .container { max-width: 920px; margin: 0 auto; padding: 24px 20px 80px; }
+
+  .page-head { margin-bottom: 22px; display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .page-title { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; color: var(--tp); line-height: 1.15; }
+  .page-sub { font-size: 13px; color: var(--ts); margin-top: 2px; }
+
+  /* ───────── JOB LIST ───────── */
+  .job-grid { display: grid; gap: 14px; }
+  .job-card {
+    background: var(--s2); border: 1px solid var(--b1); border-top: 1px solid rgba(201,168,76,0.25);
+    border-radius: var(--r-lg); padding: 18px 20px; cursor: pointer; transition: all 200ms var(--ease);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .job-card:hover { border-color: var(--ba); transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,0.4); }
+  .job-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .job-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--tp); }
+  .job-type-tag { font-size: 11px; color: var(--gold-text); background: var(--gold-dim); border: 1px solid var(--ba); padding: 3px 10px; border-radius: 999px; display: inline-block; margin-top: 6px; }
+  .job-meta { display: flex; gap: 16px; margin-top: 14px; flex-wrap: wrap; }
+  .job-stat { font-size: 12px; color: var(--ts); }
+  .job-stat b { font-family: 'JetBrains Mono'; color: var(--tp); font-weight: 500; }
+  .status-pill { font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+  .status-open { background: var(--green-dim); color: var(--green); border: 1px solid rgba(46,204,138,0.3); }
+  .status-closed { background: var(--red-dim); color: var(--red); border: 1px solid rgba(224,82,82,0.3); }
+
+  .empty-state { text-align: center; padding: 60px 20px; color: var(--ts); }
+  .empty-state i { font-size: 40px; color: var(--tm); margin-bottom: 14px; display: block; }
+
+  /* ───────── MODAL ───────── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+    z-index: 200; align-items: flex-start; justify-content: center; padding: 24px 16px; overflow-y: auto;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    width: 100%; max-width: 480px; background: var(--s2); border-radius: var(--r-lg);
+    border: 1px solid var(--b1); border-top: 1px solid rgba(201,168,76,0.3); padding: 26px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5); animation: modalIn 240ms var(--ease) forwards; margin: auto 0;
+  }
+  @keyframes modalIn { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; margin-bottom: 18px; }
+
+  /* ───────── JOB DETAIL ───────── */
+  .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ts); cursor: pointer; margin-bottom: 16px; transition: color 160ms; }
+  .back-link:hover { color: var(--gold-text); }
+
+  .detail-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+
+  .applicant-row {
+    background: var(--s2); border: 1px solid var(--b1); border-radius: var(--r); padding: 16px 18px; margin-bottom: 10px;
+  }
+  .applicant-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .applicant-name { font-size: 15px; font-weight: 600; color: var(--tp); }
+  .applicant-name .count { font-size: 11px; color: var(--amber); background: var(--amber-dim); padding: 2px 7px; border-radius: 999px; margin-left: 8px; font-family: 'JetBrains Mono'; }
+  .applicant-sub { font-size: 12px; color: var(--ts); margin-top: 2px; }
+  .applicant-detail { font-size: 13px; color: var(--ts); margin-top: 10px; display: none; border-top: 1px solid var(--b1); padding-top: 12px; }
+  .applicant-detail.show { display: block; }
+  .applicant-detail .dl-row { margin-bottom: 6px; }
+  .applicant-detail .dl-row b { color: var(--tp); font-weight: 500; }
+  .applicant-detail a { color: var(--gold-text); word-break: break-all; }
+  .applicant-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .status-select { width: auto; padding: 5px 10px; font-size: 12px; }
+  .chip-status { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 999px; }
+  .cs-new { background: var(--blue-dim); color: var(--blue); }
+  .cs-reviewed { background: var(--violet-dim); color: var(--violet); }
+  .cs-shortlisted { background: var(--green-dim); color: var(--green); }
+  .cs-rejected { background: var(--red-dim); color: var(--red); }
+
+  /* ───────── PUBLIC FORM ───────── */
+  #publicForm { display: none; min-height: 100vh; padding: 32px 16px; }
+  #publicForm.show { display: block; }
+  .form-wrap { max-width: 460px; margin: 0 auto; }
+  .form-card { background: var(--s2); border-radius: 16px; border: 1px solid var(--b1); border-top: 1px solid rgba(201,168,76,0.3); padding: 28px 26px 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.4), 0 18px 40px rgba(0,0,0,0.3); }
+  .badge-hiring { display: inline-block; padding: 5px 12px; background: var(--gold-dim); border: 1px solid var(--ba); border-radius: 999px; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 14px; }
+  .form-title { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; line-height: 1.1; margin-bottom: 8px; }
+  .form-sub { font-size: 13px; color: var(--ts); margin-bottom: 22px; }
+  .progress-track { height: 3px; background: var(--b1); border-radius: 999px; margin-bottom: 22px; }
+  .progress-fill { height: 100%; background: var(--gold); border-radius: 999px; box-shadow: 0 0 10px rgba(201,168,76,0.4); transition: width 400ms var(--ease); width: 33%; }
+  .fstep { display: none; }
+  .fstep.active { display: block; animation: stepIn 280ms var(--ease) forwards; }
+  @keyframes stepIn { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
+  .fstep.back.active { animation: stepInBack 280ms var(--ease) forwards; }
+  @keyframes stepInBack { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: translateX(0); } }
+  .form-nav { display: flex; gap: 10px; margin-top: 20px; }
+  .form-nav .btn { flex: 1; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--b2); background: var(--s3); color: var(--ts); font-size: 12px; font-weight: 500; cursor: pointer; transition: all 160ms var(--ease); user-select: none; }
+  .chip:hover { border-color: var(--gold); color: var(--gold-text); }
+  .chip.sel { background: var(--gold-dim); border-color: var(--gold); color: var(--gold-text); box-shadow: 0 0 10px var(--gold-glow); }
+
+  .ref-box { background: var(--blue-dim); border: 1px solid rgba(74,127,165,0.25); border-radius: var(--r); padding: 12px 14px; margin-bottom: 18px; }
+  .ref-box .ref-label { font-size: 11px; color: var(--blue); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+  .ref-embed { border-radius: 8px; overflow: hidden; border: 1px solid var(--b2); aspect-ratio: 16/9; }
+  .ref-embed iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .ref-link { font-size: 12px; color: var(--gold-text); word-break: break-all; }
+
+  .success { text-align: center; padding: 24px 0; display: none; }
+  .success.show { display: block; animation: stepIn 320ms var(--ease) forwards; }
+  .success-icon { font-size: 42px; color: var(--gold-text); margin-bottom: 14px; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { text-shadow: 0 0 8px var(--gold-glow); } 50% { text-shadow: 0 0 26px rgba(201,168,76,0.5); } }
+  .success-name { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--gold-text); margin-bottom: 10px; }
+  .success-msg { font-size: 13px; color: var(--ts); line-height: 1.7; }
+
+  .closed-notice { text-align: center; padding: 50px 20px; }
+  .closed-notice i { font-size: 44px; color: var(--red); margin-bottom: 16px; display: block; }
+
+  /* ───────── LOADER ───────── */
+  .loader { text-align: center; padding: 50px; color: var(--ts); font-size: 13px; }
+  .spinner { width: 26px; height: 26px; border: 2px solid var(--b2); border-top-color: var(--gold); border-radius: 50%; animation: spin 700ms linear infinite; margin: 0 auto 14px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .config-warn { background: var(--amber-dim); border: 1px solid rgba(212,132,58,0.3); border-radius: var(--r); padding: 14px 16px; font-size: 12px; color: var(--amber); margin-bottom: 18px; line-height: 1.6; }
+
+  .url-row { display: flex; gap: 8px; align-items: center; background: var(--s3); border: 1px solid var(--b2); border-radius: var(--r); padding: 10px 12px; margin-top: 8px; }
+  .url-row .u { flex: 1; font-family: 'JetBrains Mono'; font-size: 11px; color: var(--gold-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  @media (max-width: 600px) {
+    .page-head { flex-direction: column; align-items: stretch; }
+    .detail-actions .btn, .form-nav .btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════ LOGIN ════════ -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">KINETO <span class="gold-dot"></span></div>
+    <div class="login-sub">Hiring OS — Sijan</div>
+    <div class="field">
+      <label class="lbl">Email</label>
+      <input type="email" id="loginEmail" placeholder="you@email.com" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="field">
+      <label class="lbl">Password</label>
+      <input type="password" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div id="loginErr" style="color:var(--red);font-size:12px;margin-bottom:12px;display:none;">Incorrect email or password.</div>
+    <button class="btn btn-primary" style="width:100%;" onclick="doLogin()"><i class="ti ti-login-2"></i> Sign in</button>
+  </div>
+</div>
+
+<!-- ════════ ADMIN ════════ -->
+<div id="adminApp">
+  <div class="topbar">
+    <div class="topbar-logo">KINETO <span class="gold-dot"></span><span class="sub">Hiring OS</span></div>
+    <button class="btn btn-ghost btn-sm" onclick="doLogout()"><i class="ti ti-logout"></i> Sign out</button>
+  </div>
+  <div class="container" id="adminBody"></div>
+</div>
+
+<!-- ════════ PUBLIC FORM ════════ -->
+<div id="publicForm">
+  <div class="form-wrap" id="publicFormBody"></div>
+</div>
+
+<!-- ════════ MODAL ════════ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  CONFIG  — change these anytime
+// ═══════════════════════════════════════════════════════
+const CONFIG = {
+  SUPABASE_URL: 'https://ufczpgtbdzfsrygxhrgs.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_jBuN4h5FRxgXNytk9mfXaA_Q72HDaoK',
+  ADMIN_EMAIL: 'workwithsijan01@gmail.com',
+  ADMIN_PASS: 'sijan112233'
+};
+
+const JOB_TYPE_PRESETS = ['Vlog Editor','Talking Head Editor','Shorts / Reels Editor','Documentary Editor','Podcast Editor','Ads / Commercial Editor','Gaming Editor','Corporate Editor'];
+
+const NICHE_OPTIONS = ['YouTube','Short-Form','Ads','Podcasts','Corporate','Vlogs','Gaming'];
+const SOFTWARE_OPTIONS = ['Premiere Pro','Final Cut','DaVinci','CapCut','After Effects'];
+const EXP_OPTIONS = ['Less than 1 year','1–2 years','3–5 years','5+ years'];
+const AVAIL_OPTIONS = ['Less than 10 hrs/week','10–20 hrs/week','20–30 hrs/week','Full-time 40+ hrs'];
+const TURN_OPTIONS = ['Same day','24 hours','48 hours','3–5 days'];
+const RATES = {
+  USD: ['Under $50','$50–$100','$100–$200','$200–$400','$400+'],
+  BDT: ['Under ৳2,000','৳2,000–৳5,000','৳5,000–৳10,000','৳10,000–৳20,000','৳20,000+'],
+  INR: ['Under ₹2,000','₹2,000–₹5,000','₹5,000–₹10,000','₹10,000–₹20,000','₹20,000+'],
+  PKR: ['Under ₨5,000','₨5,000–₨15,000','₨15,000–₨30,000','₨30,000–₨60,000','₨60,000+']
+};
+
+// ── Supabase via direct REST (no SDK — avoids mobile DataCloneError) ──
+let sbReady = false;
+function initSupabase() {
+  sbReady = !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
+  return sbReady;
+}
+
+const REST = CONFIG.SUPABASE_URL + '/rest/v1';
+function fetchT(url, opts, ms) {
+  ms = ms || 12000;
+  return Promise.race([
+    fetch(url, opts),
+    new Promise((_, rej) => setTimeout(() => rej(new Error('Request timed out — check your internet or Supabase URL/key')), ms))
+  ]);
+}
+function sbHeaders(extra) {
+  const h = {
+    'apikey': CONFIG.SUPABASE_ANON_KEY,
+    'Authorization': 'Bearer ' + CONFIG.SUPABASE_ANON_KEY,
+    'Content-Type': 'application/json'
+  };
+  if (extra) for (const k in extra) h[k] = extra[k];
+  return h;
+}
+async function sbGet(table, query) {
+  const url = REST + '/' + table + (query ? '?' + query : '');
+  const res = await fetchT(url, { method: 'GET', headers: sbHeaders() });
+  if (!res.ok) throw new Error('GET ' + table + ' → ' + res.status + ' ' + (await res.text()));
+  return res.json();
+}
+async function sbInsert(table, row) {
+  const res = await fetchT(REST + '/' + table, {
+    method: 'POST', headers: sbHeaders({ 'Prefer': 'return=representation' }),
+    body: JSON.stringify(row)
+  });
+  if (!res.ok) throw new Error('INSERT ' + table + ' → ' + res.status + ' ' + (await res.text()));
+  const arr = await res.json();
+  return Array.isArray(arr) ? arr[0] : arr;
+}
+async function sbUpdate(table, filter, patch) {
+  const res = await fetchT(REST + '/' + table + '?' + filter, {
+    method: 'PATCH', headers: sbHeaders({ 'Prefer': 'return=representation' }),
+    body: JSON.stringify(patch)
+  });
+  if (!res.ok) throw new Error('UPDATE ' + table + ' → ' + res.status + ' ' + (await res.text()));
+  const arr = await res.json();
+  return Array.isArray(arr) ? arr[0] : arr;
+}
+async function sbDelete(table, filter) {
+  const res = await fetchT(REST + '/' + table + '?' + filter, {
+    method: 'DELETE', headers: sbHeaders()
+  });
+  if (!res.ok) throw new Error('DELETE ' + table + ' → ' + res.status + ' ' + (await res.text()));
+  return true;
+}
+
+// ═══════════════════════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════════════════════
+function toast(msg, isErr) {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast' + (isErr ? ' err' : '');
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 200); }, 2600);
+}
+
+// ═══════════════════════════════════════════════════════
+//  AUTH
+// ═══════════════════════════════════════════════════════
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('loginPass').value;
+  if (email === CONFIG.ADMIN_EMAIL.toLowerCase() && pass === CONFIG.ADMIN_PASS) {
+    sessionStorage.setItem('kineto_auth', '1');
+    document.getElementById('loginScreen').classList.remove('show');
+    document.getElementById('adminApp').classList.add('show');
+    renderJobList();
+  } else {
+    document.getElementById('loginErr').style.display = 'block';
+    document.getElementById('loginPass').value = '';
+  }
+}
+function doLogout() {
+  sessionStorage.removeItem('kineto_auth');
+  document.getElementById('adminApp').classList.remove('show');
+  document.getElementById('loginScreen').classList.add('show');
+}
+
+// ═══════════════════════════════════════════════════════
+//  DATA LAYER  (Supabase REST)
+// ═══════════════════════════════════════════════════════
+async function dbGetJobs() {
+  if (!sbReady) return [];
+  try { return await sbGet('hiring_jobs', 'select=*&order=created_at.desc'); }
+  catch(e) { console.warn(e); toast('Could not load jobs', true); return []; }
+}
+async function dbGetJob(id) {
+  if (!sbReady) return null;
+  try { const r = await sbGet('hiring_jobs', 'select=*&id=eq.' + id); return r[0] || null; }
+  catch(e) { console.warn(e); return null; }
+}
+async function dbCreateJob(job) {
+  if (!sbReady) { toast('Supabase not connected', true); return null; }
+  try { return await sbInsert('hiring_jobs', job); }
+  catch(e) { console.warn(e); toast('Create failed: ' + e.message, true); return null; }
+}
+async function dbUpdateJob(id, patch) {
+  if (!sbReady) return null;
+  try { return await sbUpdate('hiring_jobs', 'id=eq.' + id, patch); }
+  catch(e) { console.warn(e); toast('Update failed', true); return null; }
+}
+async function dbDeleteJob(id) {
+  if (!sbReady) return false;
+  try {
+    await sbDelete('hiring_submissions', 'job_id=eq.' + id);
+    await sbDelete('hiring_jobs', 'id=eq.' + id);
+    return true;
+  } catch(e) { console.warn(e); toast('Delete failed', true); return false; }
+}
+async function dbGetSubmissions(jobId) {
+  if (!sbReady) return [];
+  try { return await sbGet('hiring_submissions', 'select=*&job_id=eq.' + jobId + '&order=created_at.desc'); }
+  catch(e) { console.warn(e); return []; }
+}
+async function dbFindSubmission(jobId, email) {
+  if (!sbReady) return null;
+  try {
+    const r = await sbGet('hiring_submissions', 'select=*&job_id=eq.' + jobId + '&email=eq.' + encodeURIComponent(email.toLowerCase()));
+    return r[0] || null;
+  } catch(e) { console.warn(e); return null; }
+}
+async function dbInsertSubmission(row) {
+  if (!sbReady) return null;
+  try { return await sbInsert('hiring_submissions', row); }
+  catch(e) { console.warn(e); toast('Submit failed: ' + e.message, true); return null; }
+}
+async function dbUpdateSubmission(id, patch) {
+  if (!sbReady) return null;
+  try { return await sbUpdate('hiring_submissions', 'id=eq.' + id, patch); }
+  catch(e) { console.warn(e); return null; }
+}
+
+// ═══════════════════════════════════════════════════════
+//  GOOGLE SHEETS forward
+// ═══════════════════════════════════════════════════════
+async function forwardToSheet(webhookUrl, payload) {
+  if (!webhookUrl) return;
+  try {
+    await fetch(webhookUrl, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+  } catch(e) { console.warn('Sheet forward failed', e); }
+}
+
+// ═══════════════════════════════════════════════════════
+//  ADMIN — JOB LIST
+// ═══════════════════════════════════════════════════════
+async function renderJobList() {
+  const body = document.getElementById('adminBody');
+  body.innerHTML = '<div class="loader"><div class="spinner"></div>Loading jobs…</div>';
+
+  const configOk = sbReady;
+  const jobs = await dbGetJobs();
+
+  let html = `
+    <div class="page-head">
+      <div>
+        <div class="page-title">Job Posts</div>
+        <div class="page-sub">Create a hiring form for each role you're recruiting.</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-ghost" onclick="showConnectLink()"><i class="ti ti-plug-connected"></i> Connect link</button>
+        <button class="btn btn-primary" onclick="openCreateJob()"><i class="ti ti-plus"></i> New job post</button>
+      </div>
+    </div>`;
+
+  if (!configOk) {
+    html += `<div class="config-warn"><b>Supabase not connected.</b> Check your URL and anon key in the CONFIG section of the file. Jobs can't be saved until this is fixed.</div>`;
+  }
+
+  // counts per job
+  if (jobs.length === 0) {
+    html += `<div class="empty-state"><i class="ti ti-folder-open"></i>No job posts yet.<br>Create your first one to get a shareable link.</div>`;
+  } else {
+    html += '<div class="job-grid">';
+    for (const job of jobs) {
+      const count = await countSubmissions(job.id);
+      const isOpen = job.status === 'open';
+      html += `
+        <div class="job-card" onclick="openJobDetail('${job.id}')">
+          <div class="job-card-top">
+            <div>
+              <div class="job-name">${esc(job.title)}</div>
+              <div class="job-type-tag">${esc(job.job_type)}</div>
+            </div>
+            <span class="status-pill ${isOpen ? 'status-open' : 'status-closed'}">${isOpen ? 'Open' : 'Closed'}</span>
+          </div>
+          <div class="job-meta">
+            <div class="job-stat"><b>${count}</b> applicant${count === 1 ? '' : 's'}</div>
+            <div class="job-stat">Created ${fmtDate(job.created_at)}</div>
+            ${job.deadline ? `<div class="job-stat">Closes ${fmtDate(job.deadline)}</div>` : ''}
+          </div>
+        </div>`;
+    }
+    html += '</div>';
+  }
+  body.innerHTML = html;
+}
+
+async function countSubmissions(jobId) {
+  if (!sbReady) return 0;
+  try {
+    const res = await fetchT(REST + '/hiring_submissions?select=id&job_id=eq.' + jobId, {
+      method: 'GET', headers: sbHeaders({ 'Prefer': 'count=exact' })
+    });
+    const arr = await res.json();
+    return Array.isArray(arr) ? arr.length : 0;
+  } catch(e) { return 0; }
+}
+
+// ═══════════════════════════════════════════════════════
+//  ADMIN — CREATE JOB MODAL
+// ═══════════════════════════════════════════════════════
+function openCreateJob() {
+  const presetOpts = JOB_TYPE_PRESETS.map(t => `<option value="${t}">${t}</option>`).join('');
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-title">New job post</div>
+    <div class="field">
+      <label class="lbl">Job type</label>
+      <select id="njType" onchange="onTypeChange()">
+        ${presetOpts}
+        <option value="__custom">+ Custom type…</option>
+      </select>
+    </div>
+    <div class="field" id="njCustomWrap" style="display:none;">
+      <label class="lbl">Custom job type</label>
+      <input type="text" id="njCustom" placeholder="e.g. Cinematic Wedding Editor">
+    </div>
+    <div class="field">
+      <label class="lbl">Form title (shown to applicants)</label>
+      <input type="text" id="njTitle" value="Vlog Editor">
+    </div>
+    <div class="field">
+      <label class="lbl">Subtitle</label>
+      <textarea id="njSub" rows="2">We're hiring a video editor to join Kineto Studio. Remote, flexible, performance-based.</textarea>
+    </div>
+    <div class="field">
+      <label class="lbl">Default currency</label>
+      <select id="njCurrency">
+        <option>USD</option><option>BDT</option><option>INR</option><option>PKR</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="lbl">Google Sheet webhook URL (optional)</label>
+      <input type="url" id="njSheet" placeholder="https://script.google.com/macros/s/..." style="font-family:'JetBrains Mono';font-size:12px;">
+    </div>
+    <div class="field">
+      <label class="lbl">Reference video link (optional)</label>
+      <input type="url" id="njRefUrl" placeholder="YouTube or Drive link">
+    </div>
+    <div class="field">
+      <label class="lbl">Reference disclaimer (optional)</label>
+      <input type="text" id="njRefDisc" value="Here is a reference for the style we're looking for.">
+    </div>
+    <div class="form-nav">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="submitCreateJob()"><i class="ti ti-check"></i> Create & get link</button>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('show');
+  onTypeChange();
+}
+
+function onTypeChange() {
+  const sel = document.getElementById('njType');
+  const customWrap = document.getElementById('njCustomWrap');
+  const titleInput = document.getElementById('njTitle');
+  if (sel.value === '__custom') {
+    customWrap.style.display = 'block';
+  } else {
+    customWrap.style.display = 'none';
+    titleInput.value = sel.value;
+  }
+}
+
+async function submitCreateJob() {
+  const typeSel = document.getElementById('njType').value;
+  const jobType = typeSel === '__custom' ? document.getElementById('njCustom').value.trim() : typeSel;
+  if (!jobType) { toast('Enter a custom job type', true); return; }
+
+  const job = {
+    job_type: jobType,
+    title: document.getElementById('njTitle').value.trim() || jobType,
+    subtitle: document.getElementById('njSub').value.trim(),
+    currency: document.getElementById('njCurrency').value,
+    sheet_webhook: document.getElementById('njSheet').value.trim(),
+    ref_url: document.getElementById('njRefUrl').value.trim(),
+    ref_disclaimer: document.getElementById('njRefDisc').value.trim(),
+    status: 'open',
+    deadline: null
+  };
+
+  const created = await dbCreateJob(job);
+  if (created) {
+    closeModal();
+    toast('Job created!');
+    openJobDetail(created.id);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  ADMIN — JOB DETAIL
+// ═══════════════════════════════════════════════════════
+async function openJobDetail(jobId) {
+  const body = document.getElementById('adminBody');
+  body.innerHTML = '<div class="loader"><div class="spinner"></div>Loading…</div>';
+
+  const job = await dbGetJob(jobId);
+  if (!job) { toast('Job not found', true); renderJobList(); return; }
+  const subs = await dbGetSubmissions(jobId);
+
+  const shareUrl = buildShareUrl(jobId);
+  const isOpen = job.status === 'open';
+
+  let html = `
+    <div class="back-link" onclick="renderJobList()"><i class="ti ti-arrow-left"></i> All jobs</div>
+    <div class="page-head">
+      <div>
+        <div class="page-title">${esc(job.title)}</div>
+        <div class="page-sub">${esc(job.job_type)} · <span style="color:${isOpen ? 'var(--green)' : 'var(--red)'}">${isOpen ? 'Open' : 'Closed'}</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <label class="lbl">Shareable link — post this</label>
+      <div class="url-row">
+        <span class="u">${shareUrl}</span>
+        <button class="btn btn-primary btn-sm" onclick="copyText('${shareUrl}')"><i class="ti ti-copy"></i> Copy</button>
+      </div>
+    </div>
+
+    <div class="detail-actions">
+      ${isOpen
+        ? `<button class="btn btn-danger" onclick="toggleJobStatus('${jobId}','closed')"><i class="ti ti-lock"></i> Close form now</button>`
+        : `<button class="btn btn-primary" onclick="toggleJobStatus('${jobId}','open')"><i class="ti ti-lock-open"></i> Reopen form</button>`}
+      ${job.sheet_webhook ? `<button class="btn btn-ghost" onclick="openSheet('${jobId}')"><i class="ti ti-table"></i> Google Sheet</button>` : `<button class="btn btn-ghost" onclick="openEditSheet('${jobId}')"><i class="ti ti-table-plus"></i> Connect Sheet</button>`}
+      <button class="btn btn-ghost" onclick="openDeadline('${jobId}')"><i class="ti ti-calendar"></i> ${job.deadline ? 'Deadline: ' + fmtDate(job.deadline) : 'Set deadline'}</button>
+      <button class="btn btn-danger" onclick="confirmDeleteJob('${jobId}')"><i class="ti ti-trash"></i> Delete</button>
+    </div>
+
+    <div class="page-head" style="margin-top:24px;">
+      <div><div class="page-title" style="font-size:22px;">Applicants <span style="color:var(--ts);font-size:16px;">(${subs.length})</span></div></div>
+    </div>`;
+
+  if (subs.length === 0) {
+    html += `<div class="empty-state"><i class="ti ti-users"></i>No applications yet.<br>Share the link to start receiving them.</div>`;
+  } else {
+    for (const s of subs) {
+      html += renderApplicant(s, job);
+    }
+  }
+
+  body.innerHTML = html;
+}
+
+function renderApplicant(s, job) {
+  const wa = (s.phone || '').replace(/[^0-9]/g, '');
+  const status = s.status || 'new';
+  const niches = Array.isArray(s.niche) ? s.niche.join(', ') : (s.niche || '');
+  const software = Array.isArray(s.software) ? s.software.join(', ') : (s.software || '');
+  return `
+    <div class="applicant-row">
+      <div class="applicant-head" onclick="toggleApplicant('${s.id}')" style="cursor:pointer;">
+        <div>
+          <div class="applicant-name">${esc(s.name)}${s.apply_count > 1 ? `<span class="count">Applied ${s.apply_count}x</span>` : ''}</div>
+          <div class="applicant-sub">${esc(s.email)} · ${esc(s.location || '—')}</div>
+        </div>
+        <span class="chip-status cs-${status}">${status}</span>
+      </div>
+      <div class="applicant-detail" id="ad-${s.id}">
+        <div class="dl-row"><b>Phone:</b> ${esc(s.phone || '—')}</div>
+        <div class="dl-row"><b>Experience:</b> ${esc(s.experience || '—')}</div>
+        <div class="dl-row"><b>Niche:</b> ${esc(niches || '—')}</div>
+        <div class="dl-row"><b>Software:</b> ${esc(software || '—')}</div>
+        <div class="dl-row"><b>Portfolio:</b> ${s.portfolio ? `<a href="${esc(s.portfolio)}" target="_blank">${esc(s.portfolio)}</a>` : '—'}</div>
+        <div class="dl-row"><b>Best video:</b> ${s.best_video ? `<a href="${esc(s.best_video)}" target="_blank">${esc(s.best_video)}</a>` : '—'}</div>
+        <div class="dl-row"><b>Style:</b> ${esc(s.style || '—')}</div>
+        <div class="dl-row"><b>Availability:</b> ${esc(s.availability || '—')}</div>
+        <div class="dl-row"><b>Rate:</b> ${esc(s.rate || '—')}</div>
+        <div class="dl-row"><b>Turnaround:</b> ${esc(s.turnaround || '—')}</div>
+        <div class="applicant-actions">
+          <select class="status-select" onchange="setStatus('${s.id}', this.value)">
+            ${['new','reviewed','shortlisted','rejected'].map(st => `<option value="${st}" ${status === st ? 'selected' : ''}>${st[0].toUpperCase()+st.slice(1)}</option>`).join('')}
+          </select>
+          ${wa ? `<a class="btn btn-ghost btn-sm" href="https://wa.me/${wa}" target="_blank"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>` : ''}
+          <a class="btn btn-ghost btn-sm" href="mailto:${esc(s.email)}"><i class="ti ti-mail"></i> Email</a>
+        </div>
+      </div>
+    </div>`;
+}
+
+function toggleApplicant(id) {
+  document.getElementById('ad-' + id).classList.toggle('show');
+}
+
+async function setStatus(id, status) {
+  await dbUpdateSubmission(id, { status });
+  toast('Status updated');
+}
+
+async function toggleJobStatus(jobId, status) {
+  await dbUpdateJob(jobId, { status });
+  toast(status === 'closed' ? 'Form closed' : 'Form reopened');
+  openJobDetail(jobId);
+}
+
+function openSheet(jobId) {
+  dbGetJob(jobId).then(job => {
+    if (job && job.sheet_webhook) {
+      // The webhook is the Apps Script URL; the actual sheet URL is stored separately if provided
+      const sheetView = job.sheet_url || job.sheet_webhook;
+      window.open(sheetView, '_blank');
+    }
+  });
+}
+
+function openEditSheet(jobId) {
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-title">Connect Google Sheet</div>
+    <div class="config-warn" style="color:var(--ts);">Paste your Apps Script <b>webhook URL</b> (for receiving submissions) and optionally your <b>Sheet URL</b> (for the "open sheet" button).</div>
+    <div class="field">
+      <label class="lbl">Apps Script webhook URL</label>
+      <input type="url" id="esWebhook" placeholder="https://script.google.com/macros/s/..." style="font-family:'JetBrains Mono';font-size:12px;">
+    </div>
+    <div class="field">
+      <label class="lbl">Sheet URL (optional, for quick-open)</label>
+      <input type="url" id="esSheetUrl" placeholder="https://docs.google.com/spreadsheets/..." style="font-family:'JetBrains Mono';font-size:12px;">
+    </div>
+    <div class="form-nav">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveSheet('${jobId}')">Save</button>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+async function saveSheet(jobId) {
+  const webhook = document.getElementById('esWebhook').value.trim();
+  const sheetUrl = document.getElementById('esSheetUrl').value.trim();
+  await dbUpdateJob(jobId, { sheet_webhook: webhook, sheet_url: sheetUrl });
+  closeModal();
+  toast('Sheet connected');
+  openJobDetail(jobId);
+}
+
+function openDeadline(jobId) {
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-title">Set deadline</div>
+    <div class="config-warn" style="color:var(--ts);">The form auto-closes after this date. Leave empty to remove. You can always close manually too.</div>
+    <div class="field">
+      <label class="lbl">Closing date</label>
+      <input type="date" id="dlDate">
+    </div>
+    <div class="form-nav">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveDeadline('${jobId}')">Save</button>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+async function saveDeadline(jobId) {
+  const d = document.getElementById('dlDate').value;
+  await dbUpdateJob(jobId, { deadline: d || null });
+  closeModal();
+  toast('Deadline set');
+  openJobDetail(jobId);
+}
+
+function confirmDeleteJob(jobId) {
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-title">Delete this job?</div>
+    <p style="font-size:13px;color:var(--ts);margin-bottom:20px;line-height:1.6;">This permanently deletes the job and all its applications. This cannot be undone.</p>
+    <div class="form-nav">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-danger" onclick="reallyDeleteJob('${jobId}')"><i class="ti ti-trash"></i> Delete forever</button>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+async function reallyDeleteJob(jobId) {
+  const ok = await dbDeleteJob(jobId);
+  closeModal();
+  if (ok) { toast('Job deleted'); renderJobList(); }
+}
+
+function closeModal() { document.getElementById('modalOverlay').classList.remove('show'); }
+document.getElementById('modalOverlay').addEventListener('click', (e) => {
+  if (e.target.id === 'modalOverlay') closeModal();
+});
+
+// ═══════════════════════════════════════════════════════
+//  PUBLIC FORM
+// ═══════════════════════════════════════════════════════
+let pubJob = null, pubStep = 0, pubData = {}, pubNiche = [], pubSoftware = [];
+
+async function renderPublicForm(jobId) {
+  document.getElementById('publicForm').classList.add('show');
+  const body = document.getElementById('publicFormBody');
+  body.innerHTML = '<div class="loader"><div class="spinner"></div>Loading…</div>';
+
+  const job = await dbGetJob(jobId);
+  if (!job) {
+    body.innerHTML = `<div class="form-card closed-notice"><i class="ti ti-link-off"></i><div class="form-title" style="font-size:24px;">Form not found</div><p class="form-sub">This link may be invalid or the job was removed.</p></div>`;
+    return;
+  }
+  pubJob = job;
+
+  // Check closed / deadline
+  let closed = job.status !== 'open';
+  if (job.deadline) {
+    const today = new Date(); today.setHours(0,0,0,0);
+    const dl = new Date(job.deadline + 'T23:59:59');
+    if (today > dl) closed = true;
+  }
+  if (closed) {
+    body.innerHTML = `<div class="form-card closed-notice"><i class="ti ti-lock"></i><div class="form-title" style="font-size:24px;">Applications closed</div><p class="form-sub">This position is no longer accepting applications. Thank you for your interest.</p></div>`;
+    return;
+  }
+
+  const rates = RATES[job.currency] || RATES.USD;
+  let refHtml = '';
+  if (job.ref_url) {
+    const embed = toEmbed(job.ref_url);
+    refHtml = `<div class="ref-box">
+      <div class="ref-label">★ ${esc(job.ref_disclaimer || 'Reference')}</div>
+      ${embed ? `<div class="ref-embed"><iframe src="${embed}" allowfullscreen></iframe></div>` : `<a class="ref-link" href="${esc(job.ref_url)}" target="_blank">${esc(job.ref_url)}</a>`}
+    </div>`;
+  }
+
+  body.innerHTML = `
+    <div class="form-card">
+      <div class="badge-hiring">Now Hiring</div>
+      <div class="form-title">${esc(job.title)}</div>
+      <div class="form-sub">${esc(job.subtitle || '')}</div>
+      ${refHtml}
+      <div class="progress-track"><div class="progress-fill" id="pubProgress"></div></div>
+      <div id="pubSteps">
+        ${pubStepBasic()}
+        ${pubStepExp()}
+        ${pubStepWork(rates)}
+      </div>
+      <div class="success" id="pubSuccess">
+        <div class="success-icon">✦</div>
+        <div class="success-name" id="pubSuccessName">Thank you!</div>
+        <div class="success-msg">Your application has been received. We review all submissions and will reach out if it's a fit.</div>
+      </div>
+    </div>`;
+
+  pubStep = 0; pubData = {}; pubNiche = []; pubSoftware = [];
+  showPubStep(0, 'fwd');
+  bindChips();
+}
+
+function pubStepBasic() {
+  return `<div class="fstep" id="pstep-0">
+    <div class="field"><label class="lbl">Full name *</label><input type="text" id="p-name"><div class="err-msg">Required</div></div>
+    <div class="field"><label class="lbl">Email address *</label><input type="email" id="p-email"><div class="err-msg">Valid email required</div></div>
+    <div class="field"><label class="lbl">Location / timezone *</label><input type="text" id="p-location" placeholder="e.g. Dhaka, GMT+6"><div class="err-msg">Required</div></div>
+    <div class="field"><label class="lbl">WhatsApp / phone *</label><input type="tel" id="p-phone" placeholder="+880 1XXX XXXXXX"><div class="err-msg">Required</div></div>
+    <div class="form-nav"><button class="btn btn-primary" onclick="pubNext()">Continue <i class="ti ti-arrow-right"></i></button></div>
+  </div>`;
+}
+function pubStepExp() {
+  return `<div class="fstep" id="pstep-1">
+    <div class="field"><label class="lbl">Years of experience *</label><select id="p-exp"><option value="">Select…</option>${EXP_OPTIONS.map(o=>`<option>${o}</option>`).join('')}</select><div class="err-msg">Required</div></div>
+    <div class="field"><label class="lbl">Content niche *</label><div class="chips" id="p-niche">${NICHE_OPTIONS.map(o=>`<div class="chip" data-g="niche">${o}</div>`).join('')}</div><div class="err-msg">Pick at least one</div></div>
+    <div class="field"><label class="lbl">Software *</label><div class="chips" id="p-software">${SOFTWARE_OPTIONS.map(o=>`<div class="chip" data-g="software">${o}</div>`).join('')}</div><div class="err-msg">Pick at least one</div></div>
+    <div class="form-nav"><button class="btn btn-ghost" onclick="pubBack()"><i class="ti ti-arrow-left"></i> Back</button><button class="btn btn-primary" onclick="pubNext()">Continue <i class="ti ti-arrow-right"></i></button></div>
+  </div>`;
+}
+function pubStepWork(rates) {
+  return `<div class="fstep" id="pstep-2">
+    <div class="field"><label class="lbl">Portfolio / Drive link *</label><input type="url" id="p-portfolio" placeholder="https://..."><div class="err-msg">Required</div></div>
+    <div class="field"><label class="lbl">Best video edited *</label><input type="url" id="p-best" placeholder="https://youtube.com/..."><div class="err-msg">Required</div></div>
+    <div class="field"><label class="lbl">Describe your editing style *</label><textarea id="p-style" rows="3"></textarea><div class="err-msg">Required</div></div>
+    <div class="field"><label class="lbl">Weekly availability *</label><select id="p-avail"><option value="">Select…</option>${AVAIL_OPTIONS.map(o=>`<option>${o}</option>`).join('')}</select><div class="err-msg">Required</div></div>
+    <div class="field"><label class="lbl">Rate per video (${pubJob.currency}) *</label><select id="p-rate"><option value="">Select…</option>${rates.map(o=>`<option>${o}</option>`).join('')}</select><div class="err-msg">Required</div></div>
+    <div class="field"><label class="lbl">Average turnaround *</label><select id="p-turn"><option value="">Select…</option>${TURN_OPTIONS.map(o=>`<option>${o}</option>`).join('')}</select><div class="err-msg">Required</div></div>
+    <div class="form-nav"><button class="btn btn-ghost" onclick="pubBack()"><i class="ti ti-arrow-left"></i> Back</button><button class="btn btn-primary" id="pubSubmitBtn" onclick="pubSubmit()">Submit application <i class="ti ti-send"></i></button></div>
+  </div>`;
+}
+
+function bindChips() {
+  document.querySelectorAll('#pubSteps .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      chip.classList.toggle('sel');
+      const g = chip.dataset.g;
+      const val = chip.textContent;
+      const arr = g === 'niche' ? pubNiche : pubSoftware;
+      const i = arr.indexOf(val);
+      if (i >= 0) arr.splice(i, 1); else arr.push(val);
+    });
+  });
+}
+
+function showPubStep(n, dir) {
+  document.querySelectorAll('#pubSteps .fstep').forEach(s => s.classList.remove('active','back'));
+  const el = document.getElementById('pstep-' + n);
+  if (!el) return;
+  if (dir === 'back') el.classList.add('back');
+  el.classList.add('active');
+  const prog = [33, 66, 100];
+  document.getElementById('pubProgress').style.width = prog[n] + '%';
+}
+
+function clearErrs() { document.querySelectorAll('#pubSteps .field').forEach(f => f.classList.remove('field-err')); }
+
+function validateStep(n) {
+  clearErrs();
+  let ok = true;
+  const mark = (id) => { document.getElementById(id).closest('.field').classList.add('field-err'); ok = false; };
+  if (n === 0) {
+    if (!val('p-name')) mark('p-name');
+    const em = val('p-email');
+    if (!em || !/^[^@]+@[^@]+\.[^@]+$/.test(em)) mark('p-email');
+    if (!val('p-location')) mark('p-location');
+    if (!val('p-phone')) mark('p-phone');
+  } else if (n === 1) {
+    if (!val('p-exp')) mark('p-exp');
+    if (pubNiche.length === 0) document.getElementById('p-niche').closest('.field').classList.add('field-err'), ok = false;
+    if (pubSoftware.length === 0) document.getElementById('p-software').closest('.field').classList.add('field-err'), ok = false;
+  } else if (n === 2) {
+    if (!val('p-portfolio')) mark('p-portfolio');
+    if (!val('p-best')) mark('p-best');
+    if (!val('p-style')) mark('p-style');
+    if (!val('p-avail')) mark('p-avail');
+    if (!val('p-rate')) mark('p-rate');
+    if (!val('p-turn')) mark('p-turn');
+  }
+  if (!ok) toast('Please fill the required fields', true);
+  return ok;
+}
+
+function val(id) { const e = document.getElementById(id); return e ? e.value.trim() : ''; }
+
+function pubNext() {
+  if (!validateStep(pubStep)) return;
+  if (pubStep < 2) { pubStep++; showPubStep(pubStep, 'fwd'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+}
+function pubBack() {
+  if (pubStep > 0) { pubStep--; showPubStep(pubStep, 'back'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+}
+
+async function pubSubmit() {
+  if (!validateStep(2)) return;
+  const btn = document.getElementById('pubSubmitBtn');
+  btn.disabled = true; btn.innerHTML = 'Submitting…';
+
+  const email = val('p-email').toLowerCase();
+  const payload = {
+    job_id: pubJob.id,
+    job_title: pubJob.title,
+    job_type: pubJob.job_type,
+    name: val('p-name'),
+    email,
+    location: val('p-location'),
+    phone: val('p-phone'),
+    experience: val('p-exp'),
+    niche: pubNiche,
+    software: pubSoftware,
+    portfolio: val('p-portfolio'),
+    best_video: val('p-best'),
+    style: val('p-style'),
+    availability: val('p-avail'),
+    rate: val('p-rate'),
+    turnaround: val('p-turn'),
+    status: 'new'
+  };
+
+  // Duplicate handling: same email + job → bump count, don't add new row
+  const existing = await dbFindSubmission(pubJob.id, email);
+  let saved;
+  if (existing) {
+    saved = await dbUpdateSubmission(existing.id, {
+      apply_count: (existing.apply_count || 1) + 1,
+      // refresh latest answers
+      name: payload.name, location: payload.location, phone: payload.phone,
+      experience: payload.experience, niche: payload.niche, software: payload.software,
+      portfolio: payload.portfolio, best_video: payload.best_video, style: payload.style,
+      availability: payload.availability, rate: payload.rate, turnaround: payload.turnaround
+    });
+  } else {
+    payload.apply_count = 1;
+    saved = await dbInsertSubmission(payload);
+  }
+
+  // Forward to Google Sheet (only on first apply to keep one row)
+  if (pubJob.sheet_webhook && !existing) {
+    forwardToSheet(pubJob.sheet_webhook, {
+      timestamp: new Date().toISOString(),
+      job: pubJob.title, job_type: pubJob.job_type,
+      ...payload, niche: pubNiche.join(', '), software: pubSoftware.join(', ')
+    });
+  }
+
+  if (saved) {
+    document.querySelectorAll('#pubSteps .fstep').forEach(s => s.classList.remove('active'));
+    document.getElementById('pubProgress').style.width = '100%';
+    const first = payload.name.split(' ')[0] || 'there';
+    document.getElementById('pubSuccessName').textContent = 'Thank you, ' + first + '!';
+    document.getElementById('pubSuccess').classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    btn.disabled = false; btn.innerHTML = 'Submit application <i class="ti ti-send"></i>';
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  HELPERS
+// ═══════════════════════════════════════════════════════
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtDate(d) { if (!d) return ''; const dt = new Date(d); return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+function buildShareUrl(jobId) { return location.origin + location.pathname + '?job=' + jobId; }
+async function copyText(text) {
+  // Try modern clipboard
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      toast('Link copied!');
+      return;
+    }
+  } catch(e) { /* fall through */ }
+  // Try execCommand
+  try {
+    const el = document.createElement('textarea'); el.value = text;
+    el.style.cssText = 'position:fixed;top:0;left:0;opacity:0;'; document.body.appendChild(el);
+    el.focus(); el.select(); el.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy'); el.remove();
+    if (ok) { toast('Link copied!'); return; }
+  } catch(e) { /* fall through */ }
+  // Last resort: show it in a prompt so user can copy manually
+  window.prompt('Copy this link (tap & hold to select):', text);
+}
+function toEmbed(url) {
+  // YouTube
+  let m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{11})/);
+  if (m) return 'https://www.youtube.com/embed/' + m[1];
+  // YouTube shorts
+  m = url.match(/youtube\.com\/shorts\/([\w-]{11})/);
+  if (m) return 'https://www.youtube.com/embed/' + m[1];
+  // Google Drive
+  m = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+  if (m) return 'https://drive.google.com/file/d/' + m[1] + '/preview';
+  return null;
+}
+
+
+// ═══════════════════════════════════════════════════════
+//  MAGIC LINK — connect this tool to the dashboard
+// ═══════════════════════════════════════════════════════
+function showConnectLink() {
+  const descriptor = {
+    v: 1,
+    tool: 'hiring',
+    name: 'Kineto Hiring System',
+    supabase_url: CONFIG.SUPABASE_URL,
+    supabase_key: CONFIG.SUPABASE_ANON_KEY,
+    resources: ['hiring_jobs', 'hiring_submissions'],
+    scope: 'read-write',
+    issued_at: Math.floor(Date.now() / 1000),
+    connection_id: (crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now())
+  };
+  const payload = btoa(JSON.stringify(descriptor));
+  const link = location.origin + location.pathname + '#connect=' + payload;
+
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-title">Connect to Dashboard</div>
+    <p style="font-size:13px;color:var(--ts);margin-bottom:16px;line-height:1.6;">
+      Copy this magic link and paste it into your Kineto Dashboard under <b>Hiring → Connect</b>.
+      The dashboard will then read and manage this hiring data live.
+    </p>
+    <div class="url-row" style="margin-bottom:14px;">
+      <span class="u" id="magicLinkText" style="white-space:normal;word-break:break-all;font-size:10px;">${link}</span>
+    </div>
+    <div class="form-nav">
+      <button class="btn btn-ghost" onclick="closeModal()">Close</button>
+      <button class="btn btn-primary" onclick="copyText(document.getElementById('magicLinkText').textContent)"><i class="ti ti-copy"></i> Copy link</button>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+// ═══════════════════════════════════════════════════════
+//  BOOT
+// ═══════════════════════════════════════════════════════
+function boot() {
+  initSupabase();
+  afterInit();
+}
+
+function afterInit() {
+  const params = new URLSearchParams(location.search);
+  const jobId = params.get('job');
+
+  if (jobId) {
+    // Public applicant view
+    renderPublicForm(jobId);
+  } else {
+    // Admin — require login
+    if (sessionStorage.getItem('kineto_auth')) {
+      document.getElementById('adminApp').classList.add('show');
+      renderJobList();
+    } else {
+      document.getElementById('loginScreen').classList.add('show');
+      setTimeout(() => { const e = document.getElementById('loginEmail'); if (e) e.focus(); }, 100);
+    }
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', boot);
+} else { boot(); }
+</script>
+</body>
+</html>
